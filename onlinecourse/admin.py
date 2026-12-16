@@ -19,6 +19,11 @@ class LessonInline(admin.StackedInline):
 
 
 # Register your models here.
+
+class QuestionAdmin(admin.ModelAdmin):
+		inlines = [ChoiceInline]
+		list_display = ['content']
+
 class CourseAdmin(admin.ModelAdmin):
     inlines = [LessonInline]
     list_display = ('name', 'pub_date')
