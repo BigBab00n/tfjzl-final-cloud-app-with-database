@@ -20,9 +20,6 @@ class LessonInline(admin.StackedInline):
 
 # Register your models here.
 
-class QuestionAdmin(admin.ModelAdmin):
-		inlines = [ChoiceInline]
-		list_display = ['content']
 
 class CourseAdmin(admin.ModelAdmin):
     inlines = [LessonInline]
@@ -36,6 +33,11 @@ class LessonAdmin(admin.ModelAdmin):
 
 
 # <HINT> Register Question and Choice models here
+
+class QuestionAdmin(admin.ModelAdmin):
+		inlines = [ChoiceInline]
+		list_display = ['content']
+
 
 admin.site.register(Course, CourseAdmin)
 admin.site.register(Lesson, LessonAdmin)
